@@ -15,12 +15,14 @@
 ///
 
 using System;
+using System.Deployment.Application;
 using System.Drawing;
 using System.Drawing.Printing;
 using System.Numerics;
+using System.Reflection;
+using System.Text;
 using System.Windows.Forms;
 using System.Windows.Forms.DataVisualization.Charting;
-using System.Deployment.Application;
 
 namespace GuideLogAnalyzer
 {
@@ -42,15 +44,21 @@ namespace GuideLogAnalyzer
         public Series cGraphPY;
 
         private double enteredImageScale = 1;
+        internal static Version version;
 
         public FormGuideLogAnalyzer()
         {
             InitializeComponent();
             printDocument1.PrintPage += new PrintPageEventHandler(printDocument1_PrintPage);
             // Acquire the version information and put it in the form header
-            try { this.Text = ApplicationDeployment.CurrentDeployment.CurrentVersion.ToString(); }
-            catch { this.Text = " in Debug"; } //probably in debug, no version info available
-            this.Text = "Guide Log Analyzer V" + this.Text;
+            //try { this.Text = ApplicationDeployment.CurrentDeployment.CurrentVersion.ToString(); }
+            //catch { this.Text = " in Debug"; } //probably in debug, no version info available
+            var assy = Assembly.GetExecutingAssembly();
+            StringBuilder sb = new StringBuilder();
+            sb.AppendFormat("{0}", assy.GetName().Version);
+            //string driverVersion = $"{version.Major}.{version.Minor}.{version.Revision}.{version.Build}";
+            this.Text = "Guide Log Analyzer V" + sb;
+            //this.Text = "Guide Log Analyzer V" + this.Text;
         }
 
         private void GuideLogFilePathBrowse_Click(object sender, EventArgs e)

@@ -2,11 +2,11 @@
 ; SEE THE DOCUMENTATION FOR DETAILS ON CREATING INNO SETUP SCRIPT FILES!
 
 #define MyAppName "Guide Log Analyzer"
-#define MyAppVersion "1.4"
+#define MyAppVersion "1.0.10.0"
 #define MyAppPublisher "TSXToolKit"
 #define MyAppExeName "GuideLogAnalyzer.exe"
 #define MyAppName "Guide Log Analyzer"
-#define MyAppVersion "1.4"
+#define MyAppVersion "1.0.10.0"
 
 
 [Setup]
